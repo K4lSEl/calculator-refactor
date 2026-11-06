@@ -38,7 +38,8 @@ body {
     "seven eight nine divide"
     "four five six multiply"
     "one two three subtract"
-    "zero clear equal add";
+    "zero decimal equal add"
+    "clear clear clear clear";
   gap: 10px;
   border-radius: 0 0 16px 16px;
   background: white;
@@ -137,4 +138,9 @@ button:focus-visible {
   grid-area: equal;
   background: #2563eb;
   color: white;
+}
+
+/* 小数点 */
+.keys > button[data-key="."] {
+  grid-area: decimal;
 }
