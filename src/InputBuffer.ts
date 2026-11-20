@@ -38,6 +38,10 @@ export class InputBuffer {
     return Number(this.value || 0);
   }
 
+  public getValue(): string {
+    return this.value;
+  }
+
   public isEmpty(): boolean {
     return this.value.length === 0;
   }
