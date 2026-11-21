@@ -39,14 +39,152 @@ export class Calculator {
       this.handleClear();
     }
   }
+
   public handleDigit(d: number): void {
+    if (this.state === CalcState.OperatorEntered) {
+      this.buffer.clear();
+    }
+
+    if (this.state === CalcState.ResultShown) {
+      this.buffer.clear();
+
+      this.state = CalcState.InputtingFirst;
+
+      this.left = null;
+      this.operator = null;
+    }
+
+    if (this.state === CalcState.Error) {
+      this.buffer.clear();
+
+      this.state = CalcState.InputtingFirst;
+
+      this.left = null;
+      this.operator = null;
+    }
+
     this.buffer.pushDigit(d);
-    this.display.render();
+    this.display.render(this.buffer.getValue());
+
+    if (this.state === CalcState.OperatorEntered) {
+      this.state = CalcState.InputtingSecond;
+    }
+
+    if (this.state === CalcState.Ready) {
+      this.state = CalcState.InputtingFirst;
+    }
   }
-  public handleDecimalPoint(): void {}
-  public handleOperator(op: Operation): void {}
-  public handleEqual(): void {}
-  public handleClear(): void {}
+
+  public handleDecimalPoint(): void {
+    if (this.state === CalcState.OperatorEntered) {
+      this.buffer.clear();
+
+      this.state = CalcState.InputtingSecond;
+    }
+
+    if (this.state === CalcState.Ready) {
+      this.state = CalcState.InputtingFirst;
+    }
+
+    if (this.state === CalcState.ResultShown) {
+      this.buffer.clear();
+
+      this.state = CalcState.InputtingFirst;
+
+      this.left = null;
+      this.operator = null;
+    }
+
+    if (this.state === CalcState.Error) {
+      this.buffer.clear();
+
+      this.state = CalcState.InputtingFirst;
+
+      this.left = null;
+      this.operator = null;
+    }
+
+    this.buffer.pushDecimal();
+    this.display.render(this.buffer.getValue());
+  }
+
+  public handleOperator(op: Operation): void {
+    if (this.state === CalcState.Error) {
+      return;
+    }
+
+    if (this.state === CalcState.OperatorEntered) {
+      this.operator = op;
+      return;
+    }
+
+    if (this.state === CalcState.InputtingSecond) {
+      if (this.left === null) {
+        return;
+      }
+      if (this.operator === null) {
+        return;
+      }
+
+      try {
+        this.left = this.evaluator.compute(
+          this.left,
+          this.operator,
+          this.buffer.toNumber(),
+        );
+
+        this.display.render(this.formatter.formatForDisplay(this.left));
+      } catch (error) {
+        this.display.renderError("Error");
+        this.state = CalcState.Error;
+        return;
+      }
+    } else {
+      if (this.state !== CalcState.ResultShown) {
+        this.left = this.buffer.toNumber();
+      }
+    }
+
+    this.operator = op;
+    this.state = CalcState.OperatorEntered;
+  }
+
+  public handleEqual(): void {
+    if (this.left === null) {
+      return;
+    }
+
+    if (this.operator === null) {
+      return;
+    }
+
+    if (this.state !== CalcState.InputtingSecond) {
+      return;
+    }
+
+    try {
+      this.left = this.evaluator.compute(
+        this.left,
+        this.operator,
+        this.buffer.toNumber(),
+      );
+
+      this.display.render(this.formatter.formatForDisplay(this.left));
+      this.state = CalcState.ResultShown;
+    } catch (error) {
+      this.display.renderError("Error");
+      this.state = CalcState.Error;
+      return;
+    }
+  }
+
+  public handleClear(): void {
+    this.left = null;
+    this.operator = null;
+    this.buffer.clear();
+    this.state = CalcState.Ready;
+    this.display.render("0");
+  }
   public handleAllClear(): void {}
   public handleBackspace(): void {}
 }

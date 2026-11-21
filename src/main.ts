@@ -1,5 +1,6 @@
 import { DomDisplay } from "./DomDisplay";
 import { KeyMapper } from "./KeyMapper";
+import { Calculator } from "./Calculator";
 
 const display = new DomDisplay(document.getElementById("screen")!);
 const calculator = new Calculator(display);

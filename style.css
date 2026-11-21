@@ -14,16 +14,26 @@ body {
   font-family: sans-serif;
 }
 
-#screen {
+.display {
   width: min(100%, 340px);
-  min-height: 100px;
-  padding: 24px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  padding: 16px 20px;
   border-radius: 16px 16px 0 0;
   background: #253044;
   color: white;
+}
+
+#history {
+  min-height: 20px;
+  font-size: 14px;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+#screen {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   font-size: 36px;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
