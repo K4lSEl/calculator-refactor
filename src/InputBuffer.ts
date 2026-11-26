@@ -9,6 +9,11 @@ export class InputBuffer {
       return;
     }
 
+    if (this.value === "-0") {
+      this.value = "-" + d;
+      return;
+    }
+
     if (this.value === "0") {
       this.value = String(d);
     } else {
@@ -16,6 +21,10 @@ export class InputBuffer {
     }
   }
   public pushDecimal(): void {
+    if (this.value === "-") {
+      this.value = "-0.";
+      return;
+    }
     /* 重複防止・0.補完 */
     if (this.value.includes(".")) {
       return;
