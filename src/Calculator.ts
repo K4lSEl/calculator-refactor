@@ -148,8 +148,10 @@ export class Calculator {
 
         this.display.render(this.formatter.formatForDisplay(this.left));
       } catch (error) {
-        this.display.renderError("Error");
+        console.error(error);
+        this.display.renderError("エラー");
         this.state = CalcState.Error;
+        this.buffer.clear();
         return;
       }
     } else {
@@ -225,8 +227,10 @@ export class Calculator {
       this.display.render(this.formatter.formatForDisplay(this.left));
       this.state = CalcState.ResultShown;
     } catch (error) {
-      this.display.renderError("Error");
+      console.error(error);
+      this.display.renderError("エラー");
       this.state = CalcState.Error;
+      this.buffer.clear();
       return;
     }
   }
