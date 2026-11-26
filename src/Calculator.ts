@@ -52,6 +52,7 @@ export class Calculator {
 
       this.left = null;
       this.operator = null;
+      this.display.renderHistory("");
     }
 
     if (this.state === CalcState.Error) {
@@ -61,6 +62,7 @@ export class Calculator {
 
       this.left = null;
       this.operator = null;
+      this.display.renderHistory("");
     }
 
     this.buffer.pushDigit(d);
@@ -93,6 +95,7 @@ export class Calculator {
 
       this.left = null;
       this.operator = null;
+      this.display.renderHistory("");
     }
 
     if (this.state === CalcState.Error) {
@@ -102,6 +105,7 @@ export class Calculator {
 
       this.left = null;
       this.operator = null;
+      this.display.renderHistory("");
     }
 
     this.buffer.pushDecimal();
@@ -147,6 +151,23 @@ export class Calculator {
 
     this.operator = op;
     this.state = CalcState.OperatorEntered;
+
+    let operatorText = "";
+
+    if (op === Operation.Add) {
+      operatorText = "+";
+    }
+    if (op === Operation.Subtract) {
+      operatorText = "-";
+    }
+    if (op === Operation.Multiply) {
+      operatorText = "×";
+    }
+    if (op === Operation.Divide) {
+      operatorText = "÷";
+    }
+
+    this.display.renderHistory(this.left + " " + operatorText);
   }
 
   public handleEqual(): void {
@@ -161,6 +182,25 @@ export class Calculator {
     if (this.state !== CalcState.InputtingSecond) {
       return;
     }
+
+    let operatorText = "";
+
+    if (this.operator === Operation.Add) {
+      operatorText = "+";
+    }
+    if (this.operator === Operation.Subtract) {
+      operatorText = "-";
+    }
+    if (this.operator === Operation.Multiply) {
+      operatorText = "×";
+    }
+    if (this.operator === Operation.Divide) {
+      operatorText = "÷";
+    }
+
+    this.display.renderHistory(
+      this.left + " " + operatorText + " " + this.buffer.getValue() + " =",
+    );
 
     try {
       this.left = this.evaluator.compute(
@@ -184,6 +224,7 @@ export class Calculator {
     this.buffer.clear();
     this.state = CalcState.Ready;
     this.display.render("0");
+    this.display.renderHistory("");
   }
   public handleAllClear(): void {}
   public handleBackspace(): void {}

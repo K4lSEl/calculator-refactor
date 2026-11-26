@@ -28,6 +28,12 @@ export class InputBuffer {
     }
   }
 
+  public pushMinus(): void {
+    if (this.value === "") {
+      this.value = "-";
+    }
+  }
+
   // 覚えている入力を空にする
   public clear(): void {
     this.value = "";
