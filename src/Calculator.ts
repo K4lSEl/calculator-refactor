@@ -187,20 +187,7 @@ export class Calculator {
       return;
     }
 
-    let operatorText = "";
-
-    if (this.operator === Operation.Add) {
-      operatorText = "+";
-    }
-    if (this.operator === Operation.Subtract) {
-      operatorText = "-";
-    }
-    if (this.operator === Operation.Multiply) {
-      operatorText = "×";
-    }
-    if (this.operator === Operation.Divide) {
-      operatorText = "÷";
-    }
+    const operatorText = this.getOperatorText(this.operator);
 
     this.display.renderHistory(
       this.left + " " + operatorText + " " + this.buffer.getValue() + " =",
