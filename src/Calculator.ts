@@ -118,6 +118,10 @@ export class Calculator {
       return;
     }
 
+    if (this.buffer.getValue() === "-") {
+      return;
+    }
+
     if (this.state === CalcState.Ready) {
       if (op === Operation.Subtract) {
         this.buffer.pushMinus();
@@ -159,10 +163,6 @@ export class Calculator {
       if (this.state !== CalcState.ResultShown) {
         this.left = this.buffer.toNumber();
       }
-    }
-
-    if (this.buffer.getValue() === "-") {
-      return;
     }
 
     this.operator = op;
