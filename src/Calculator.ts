@@ -5,8 +5,7 @@ import { Evaluator } from "./Evaluator";
 import { NumberFormatter } from "./NumberFormatter";
 import type { IDisplay } from "./IDisplay";
 import type { KeyToken } from "./KeyToken";
-import { MAX_DIGITS } from "./config";
-import { ERROR_MESSAGE } from "./config";
+import { MAX_DIGITS, ERROR_MESSAGE } from "./Config";
 
 export class Calculator {
   private state: CalcState = CalcState.Ready;
