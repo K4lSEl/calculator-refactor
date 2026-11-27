@@ -154,3 +154,74 @@ button:focus-visible {
 .keys > button[data-key="."] {
   grid-area: decimal;
 }
+
+body {
+  background: #f0f0f0;
+}
+
+/* 白い外枠と表示欄 */
+.display {
+  width: min(100%, 360px);
+  padding: 14px 14px 0;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  color: #fff;
+  box-shadow: 0 0 20px rgb(0 0 0 / 8%);
+}
+
+#history {
+  min-height: 28px;
+  padding: 8px 14px 0;
+  border-radius: 7px 7px 0 0;
+  background: #222;
+  color: #ccc;
+  font-size: 13px;
+}
+
+#screen {
+  min-height: 66px;
+  padding: 0 14px 12px;
+  border-radius: 0 0 7px 7px;
+  background: #222;
+  font-size: 42px;
+}
+
+/* ボタンの配置 */
+.keys {
+  width: min(100%, 360px);
+  padding: 14px;
+  gap: 7px;
+  grid-template-areas:
+    "seven eight nine divide"
+    "four five six multiply"
+    "one two three subtract"
+    "zero decimal clear add"
+    "equal equal equal equal";
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 12px 20px rgb(0 0 0 / 8%);
+}
+
+button {
+  height: 66px;
+  border-radius: 7px;
+  background: #e0e0e0;
+  color: #000;
+  font-size: 32px;
+}
+
+[data-key^="op:"] {
+  background: #f59e0b;
+  color: #fff;
+  font-weight: bold;
+}
+
+[data-key="C"] {
+  background: #e0e0e0;
+  color: #000;
+}
+
+[data-key="eq"] {
+  background: #22c55e;
+  color: #fff;
+  font-weight: bold;
+}
