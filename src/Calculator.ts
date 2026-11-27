@@ -5,14 +5,16 @@ import { Evaluator } from "./Evaluator";
 import { NumberFormatter } from "./NumberFormatter";
 import type { IDisplay } from "./IDisplay";
 import type { KeyToken } from "./KeyToken";
+import { MAX_DIGITS } from "./config";
+import { ERROR_MESSAGE } from "./config";
 
 export class Calculator {
   private state: CalcState = CalcState.Ready;
   private left: number | null = null;
   private operator: Operation | null = null;
-  private buffer: InputBuffer = new InputBuffer(8);
+  private buffer: InputBuffer = new InputBuffer(MAX_DIGITS);
   private evaluator: Evaluator = new Evaluator();
-  private formatter: NumberFormatter = new NumberFormatter(8);
+  private formatter: NumberFormatter = new NumberFormatter(MAX_DIGITS);
   private display: IDisplay;
   constructor(display: IDisplay) {
     this.display = display;
@@ -149,7 +151,7 @@ export class Calculator {
         this.display.render(this.formatter.formatForDisplay(this.left));
       } catch (error) {
         console.error(error);
-        this.display.renderError("エラー");
+        this.display.renderError(ERROR_MESSAGE);
         this.state = CalcState.Error;
         this.buffer.clear();
         return;
@@ -228,7 +230,7 @@ export class Calculator {
       this.state = CalcState.ResultShown;
     } catch (error) {
       console.error(error);
-      this.display.renderError("エラー");
+      this.display.renderError(ERROR_MESSAGE);
       this.state = CalcState.Error;
       this.buffer.clear();
       return;
