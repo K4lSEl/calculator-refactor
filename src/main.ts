@@ -1,6 +1,11 @@
 import { DomDisplay } from "./DomDisplay";
+import { KeyMapper } from "./KeyMapper";
+import { Calculator } from "./Calculator";
 
-const display = new DomDisplay(document.getElementById("screen")!);
+const display = new DomDisplay(
+  document.getElementById("screen")!,
+  document.getElementById("history")!,
+);
 const calculator = new Calculator(display);
 const mapper = new KeyMapper();
 

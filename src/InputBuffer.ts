@@ -9,6 +9,11 @@ export class InputBuffer {
       return;
     }
 
+    if (this.value === "-0") {
+      this.value = "-" + d;
+      return;
+    }
+
     if (this.value === "0") {
       this.value = String(d);
     } else {
@@ -16,6 +21,10 @@ export class InputBuffer {
     }
   }
   public pushDecimal(): void {
+    if (this.value === "-") {
+      this.value = "-0.";
+      return;
+    }
     /* 重複防止・0.補完 */
     if (this.value.includes(".")) {
       return;
@@ -28,6 +37,12 @@ export class InputBuffer {
     }
   }
 
+  public pushMinus(): void {
+    if (this.value === "") {
+      this.value = "-";
+    }
+  }
+
   // 覚えている入力を空にする
   public clear(): void {
     this.value = "";
@@ -36,6 +51,10 @@ export class InputBuffer {
   // 文字列を数値に変える
   public toNumber(): number {
     return Number(this.value || 0);
+  }
+
+  public getValue(): string {
+    return this.value;
   }
 
   public isEmpty(): boolean {
