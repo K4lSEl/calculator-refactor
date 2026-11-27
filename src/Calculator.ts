@@ -133,6 +133,7 @@ export class Calculator {
 
     if (this.state === CalcState.OperatorEntered) {
       this.operator = op;
+      this.display.renderHistory(this.left + " " + this.getOperatorText(op));
       return;
     }
 
@@ -168,20 +169,7 @@ export class Calculator {
     this.operator = op;
     this.state = CalcState.OperatorEntered;
 
-    let operatorText = "";
-
-    if (op === Operation.Add) {
-      operatorText = "+";
-    }
-    if (op === Operation.Subtract) {
-      operatorText = "-";
-    }
-    if (op === Operation.Multiply) {
-      operatorText = "×";
-    }
-    if (op === Operation.Divide) {
-      operatorText = "÷";
-    }
+    const operatorText = this.getOperatorText(op);
 
     this.display.renderHistory(this.left + " " + operatorText);
   }
@@ -234,6 +222,22 @@ export class Calculator {
       this.buffer.clear();
       return;
     }
+  }
+
+  private getOperatorText(op: Operation): string {
+    if (op === Operation.Add) {
+      return "+";
+    }
+    if (op === Operation.Subtract) {
+      return "-";
+    }
+    if (op === Operation.Multiply) {
+      return "×";
+    }
+    if (op === Operation.Divide) {
+      return "÷";
+    }
+    return "";
   }
 
   public handleClear(): void {
