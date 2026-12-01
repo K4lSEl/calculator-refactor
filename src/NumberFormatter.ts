@@ -4,7 +4,20 @@ export class NumberFormatter {
 
   // 計算結果を文字列で返す
   public formatForDisplay(result: number): string {
-    const resultText = String(result);
+    let resultText = String(result);
+
+    if (resultText.includes("e-")) {
+      const exponentParts = resultText.split("e-");
+      const exponent = Number(exponentParts[1]);
+      const digits = exponentParts[0].replace("-", "").replace(".", "");
+      const zeros = "0".repeat(exponent - 1);
+      let sign = "";
+
+      if (result < 0) {
+        sign = "-";
+      }
+      resultText = sign + "0." + zeros + digits;
+    }
     const parts = resultText.split(".");
     const integerDigits = parts[0].replace("-", "").length;
     const decimalDigits = this.maxDigits - integerDigits;
