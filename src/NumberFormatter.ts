@@ -7,7 +7,7 @@ export class NumberFormatter {
     const resultText = String(result);
 
     if (resultText.replace(/[.\-]/g, "").length > this.maxDigits) {
-      const exponentialText = result.toExponential(this.maxDigits - 1);
+      const exponentialText = result.toExponential();
       // 指定した文字を区切りにして、文字列を分ける処理
       const parts = exponentialText.split("e");
       // 不要な「0」を消す
