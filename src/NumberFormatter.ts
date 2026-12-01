@@ -5,8 +5,11 @@ export class NumberFormatter {
   // 計算結果を文字列で返す
   public formatForDisplay(result: number): string {
     const resultText = String(result);
+    const parts = resultText.split(".");
+    const integerDigits = parts[0].replace("-", "").length;
+    const decimalDigits = this.maxDigits - integerDigits;
 
-    if (resultText.replace(/[.\-]/g, "").length > this.maxDigits) {
+    if (integerDigits > this.maxDigits) {
       const exponentialText = result.toExponential();
       // 指定した文字を区切りにして、文字列を分ける処理
       const parts = exponentialText.split("e");
@@ -16,6 +19,13 @@ export class NumberFormatter {
       return mantissa + "e" + parts[1];
     }
 
+    if (parts[1] !== undefined) {
+      const decimalText = parts[1].slice(0, decimalDigits);
+      if (decimalText === "") {
+        return parts[0];
+      }
+      return parts[0] + "." + decimalText;
+    }
     return resultText;
   }
 
