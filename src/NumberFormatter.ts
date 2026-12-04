@@ -34,7 +34,10 @@ export class NumberFormatter {
 
     if (parts[1] !== undefined) {
       const decimalText = parts[1].slice(0, decimalDigits);
-      if (decimalText === "") {
+      if (Number(decimalText) === 0) {
+        if (parts[0] === "-0") {
+          return "0";
+        }
         return parts[0];
       }
       return parts[0] + "." + decimalText;
