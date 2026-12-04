@@ -9,31 +9,36 @@ export class InputBuffer {
       return;
     }
 
-    if (this.value === "-0") {
-      this.value = "-" + d;
-      return;
-    }
+    switch (this.value) {
+      case "-0":
+        this.value = "-" + d;
+        break;
 
-    if (this.value === "0") {
-      this.value = String(d);
-    } else {
-      this.value = this.value + d;
+      case "0":
+        this.value = String(d);
+        break;
+
+      default:
+        this.value = this.value + d;
+        break;
     }
   }
   public pushDecimal(): void {
-    if (this.value === "-") {
-      this.value = "-0.";
-      return;
-    }
     /* 重複防止・0.補完 */
     if (this.value.includes(".")) {
       return;
     }
+    switch (this.value) {
+      case "-":
+        this.value = "-0.";
+        break;
 
-    if (this.value === "") {
-      this.value = "0.";
-    } else {
-      this.value = this.value + ".";
+      case "":
+        this.value = "0.";
+        break;
+
+      default:
+        this.value = this.value + ".";
     }
   }
 
